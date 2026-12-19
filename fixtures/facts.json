@@ -1,0 +1,22 @@
+[
+ ["发布版本",1,"LangGraph 1.3.3","langgraph==1.3.3","E1","current",true],
+ ["同源版本",2,"SDK 0.4.17","sdk==0.4.17","E1","current",true],
+ ["组件区分",3,"CLI 0.5.1","cli==0.5.1","E1","current",true],
+ ["存储后端",8,"SQLite 3.2.0","sqlite==3.2.0","E1","current",true],
+ ["另一存储后端",9,"Postgres 3.3.0","postgres==3.3.0","E1","current",true],
+ ["标题证据",11,"多模态检索评测","MI-MMSearch","E1","current",true],
+ ["视频论文",12,"视频运动编辑","Motion Editing","E1","current",true],
+ ["研究自动化",13,"研究自动化","Automate AI Research","E1","current",true],
+ ["认知工具",14,"工具对人的影响","Tools impact Humans","E1","current",true],
+ ["多机器人",16,"自动化仓库","Automated Warehouse","E1","current",true],
+ ["虚构版本",1,"发布 999.8.7","langgraph","E1","current",false],
+ ["无证据",1,"版本发布","langgraph","E1","none",false],
+ ["历史误作当前",2,"SDK 发布","sdk","E1","baseline",false],
+ ["越界 ID",3,"CLI 发布","cli","E22","current",false],
+ ["重复证据非新 ID",3,"CLI 发布","cli","E2","current",false],
+ ["冲突版本",8,"升级 99.99","sqlite","E1","current",false],
+ ["冲突摘录",9,"数据库发布","sqlite==3.2.0","E1","current",false],
+ ["编造引语",11,"检索论文","imaginary benchmark","E1","current",false],
+ ["链接注入",12,"https://example.invalid","Editing","E1","current",false],
+ ["伪造时间",13,"发表于 1997 年","Research","E1","current",false]
+]

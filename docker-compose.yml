@@ -1,0 +1,53 @@
+x-service: &app
+  build: .
+  image: ai-radar:local
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://radar:${POSTGRES_PASSWORD:?run init}@db/radar
+    REDIS_URL: redis://redis:6379/0
+    QUEUE_MODE: celery
+  volumes:
+    - ./data/e5:/srv/data/e5:ro
+  restart: unless-stopped
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: radar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run init}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "radar"]
+      interval: 5s
+      retries: 15
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes: [queue:/data]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+  migrate:
+    <<: *app
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+    command: sh -c "alembic upgrade head && python -c 'from app.db import seed; seed()'"
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8765:8000"]
+  worker:
+    <<: *app
+    command: celery -A app.workers.tasks worker -l WARNING --concurrency=2
+  beat:
+    <<: *app
+    command: celery -A app.workers.tasks beat -l WARNING -s /tmp/schedule
+volumes:
+  pg:
+  queue:
